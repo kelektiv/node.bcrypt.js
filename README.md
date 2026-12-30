@@ -150,14 +150,6 @@ bcrypt uses whatever `Promise` implementation is available in `global.Promise`. 
 
 Async methods that accept a callback, return a `Promise` when the callback is not specified if Promise support is available.
 
-The Promise implementation can be customized using the `bcrypt.promises.use()` method:
-
-```javascript
-// Example: Using a custom Promise implementation
-const bluebird = require('bluebird');
-bcrypt.promises.use(bluebird);
-```
-
 ```javascript
 bcrypt.hash(myPlaintextPassword, saltRounds).then(function(hash) {
     // Store hash in your password DB.
@@ -271,8 +263,6 @@ We recommend using async API if you use `bcrypt` on a server. Bcrypt hashing is 
       * `same` - Second parameter to the callback providing whether the data and encrypted forms match [true | false].
   * `getRounds(encrypted)` - return the number of rounds used to encrypt a given hash
     * `encrypted` - [REQUIRED] - hash from which the number of rounds used should be extracted.
-  * `promises.use(promiseImplementation)` - change the Promise implementation that bcrypt uses
-    * `promiseImplementation` - [REQUIRED] - a Promises/A+ compatible implementation to be used.
 
 ## A Note on Rounds
 
